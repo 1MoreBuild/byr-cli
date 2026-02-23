@@ -1,0 +1,44 @@
+{
+  "name": "byr-pt-cli",
+  "version": "0.1.12",
+  "private": false,
+  "description": "BYR CLI with OpenClaw-friendly JSON contract",
+  "license": "MIT",
+  "bin": {
+    "byr": "dist/index.mjs"
+  },
+  "files": [
+    "dist",
+    "skill-openclaw"
+  ],
+  "type": "module",
+  "main": "dist/cli.mjs",
+  "types": "dist/cli.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/cli.d.mts",
+      "import": "./dist/cli.mjs"
+    }
+  },
+  "scripts": {
+    "build": "tsdown src/index.ts src/cli.ts src/domain/client.ts src/domain/types.ts src/commands/browse.ts src/commands/doctor.ts src/commands/download.ts src/commands/get.ts src/commands/search.ts --format esm --dts",
+    "test": "TZ=UTC vitest run",
+    "test:live": "tsx ./scripts/test-live.ts",
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "check:publish-manifest": "node ./scripts/check-publish-manifest.mjs",
+    "check": "pnpm typecheck && pnpm check:publish-manifest && pnpm test",
+    "skill:publish": "node ./scripts/skill-publish.mjs",
+    "skill:sync": "clawhub sync --root ./skill-openclaw --all"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "tsdown": "^0.20.3",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "packageManager": "pnpm@10.23.0"
+}
